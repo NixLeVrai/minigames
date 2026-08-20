@@ -1,0 +1,28 @@
+# Configuration générale de MiniGamesServer
+
+# Délai (en secondes) du compte à rebours avant le lancement d'une partie
+# une fois le nombre minimum de joueurs atteint.
+countdown-seconds: 15
+
+# Délai (en secondes) affiché en petit toutes les X secondes seulement
+# (pour éviter de spammer le chat pendant le countdown).
+countdown-announce-every: 5
+
+parkour:
+  min-checkpoints: 1
+
+spleef:
+  min-players: 2
+  max-players: 8
+  # Nombre de secondes avant que le sol détruit ne se régénère après une partie.
+  floor-regen-delay: 3
+
+bedwars:
+  min-players-per-team: 1
+  max-players-per-team: 2
+  max-teams: 4
+  generator-interval-seconds: 5
+
+fireball:
+  min-players: 2
+  max-players: 12

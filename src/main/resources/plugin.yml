@@ -1,0 +1,61 @@
+name: MiniGamesServer
+version: '1.1.0'
+main: fr.pikofr.minigames.MiniGamesPlugin
+api-version: '1.21'
+author: Pik0fr
+description: Hub + mini-jeux (Parkour, Spleef, Bedwars, Fireball Fight) pour serveur Paper.
+
+commands:
+  minigames:
+    description: Commandes générales du hub (spawn, sethub).
+    usage: /minigames <hub|sethub>
+    aliases: [hub, spawn]
+  parkour:
+    description: Commandes du mini-jeu Parkour.
+    usage: /parkour <create|delete|list|setcheckpoint|setfinish|setlobby|join|leave|reset|top>
+    permission: minigames.parkour
+    permission-message: "§cTu n'as pas la permission d'utiliser cette commande."
+  spleef:
+    description: Commandes du mini-jeu Spleef.
+    usage: /spleef <create|delete|list|setpos1|setpos2|addspawn|setlobby|setminplayers|join|leave|start>
+    permission: minigames.spleef
+    permission-message: "§cTu n'as pas la permission d'utiliser cette commande."
+  bedwars:
+    description: Commandes du mini-jeu Bedwars.
+    usage: /bedwars <create|delete|list|addteam|setbed|setspawn|addgenerator|setlobby|setminplayers|join|leave|start>
+    permission: minigames.bedwars
+    permission-message: "§cTu n'as pas la permission d'utiliser cette commande."
+  fireball:
+    description: Commandes du mini-jeu Fireball Fight.
+    usage: /fireball <create|delete|list|setfloor|addspawn|setlobby|setminplayers|join|leave|start>
+    permission: minigames.fireball
+    permission-message: "§cTu n'as pas la permission d'utiliser cette commande."
+
+permissions:
+  minigames.parkour:
+    description: Permet d'utiliser les commandes du parkour.
+    default: true
+  minigames.parkour.admin:
+    description: Permet de créer/configurer les parcours de parkour.
+    default: op
+  minigames.spleef:
+    description: Permet d'utiliser les commandes du spleef.
+    default: true
+  minigames.spleef.admin:
+    description: Permet de créer/configurer les arènes de spleef.
+    default: op
+  minigames.bedwars:
+    description: Permet d'utiliser les commandes du bedwars.
+    default: true
+  minigames.bedwars.admin:
+    description: Permet de créer/configurer les arènes de bedwars.
+    default: op
+  minigames.admin:
+    description: Permet de définir le hub du serveur (/minigames sethub).
+    default: op
+  minigames.fireball:
+    description: Permet d'utiliser les commandes du fireball fight.
+    default: true
+  minigames.fireball.admin:
+    description: Permet de créer/configurer les arènes de fireball fight.
+    default: op
