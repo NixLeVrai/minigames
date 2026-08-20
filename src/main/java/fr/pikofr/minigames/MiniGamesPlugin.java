@@ -8,6 +8,7 @@ import fr.pikofr.minigames.commands.ParkourCommand;
 import fr.pikofr.minigames.commands.SpleefCommand;
 import fr.pikofr.minigames.fireball.FireballManager;
 import fr.pikofr.minigames.parkour.ParkourManager;
+import fr.pikofr.minigames.setup.QuickSetupService;
 import fr.pikofr.minigames.spleef.SpleefManager;
 import fr.pikofr.minigames.util.LocationUtil;
 import org.bukkit.Location;
@@ -37,6 +38,7 @@ public final class MiniGamesPlugin extends JavaPlugin implements Listener {
         spleefManager = new SpleefManager(this);
         bedwarsManager = new BedwarsManager(this);
         fireballManager = new FireballManager(this);
+        QuickSetupService quickSetupService = new QuickSetupService(parkourManager, spleefManager, bedwarsManager, fireballManager);
 
         PluginManager pm = getServer().getPluginManager();
         pm.registerEvents(this, this);
@@ -45,7 +47,7 @@ public final class MiniGamesPlugin extends JavaPlugin implements Listener {
         pm.registerEvents(bedwarsManager, this);
         pm.registerEvents(fireballManager, this);
 
-        registerCommand("minigames", new MiniGamesCommand(this), null);
+        registerCommand("minigames", new MiniGamesCommand(this, quickSetupService), null);
 
         ParkourCommand parkourCommand = new ParkourCommand(parkourManager);
         registerCommand("parkour", parkourCommand, parkourCommand);

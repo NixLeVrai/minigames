@@ -91,8 +91,11 @@ public class SpleefManager implements Listener {
         }
         int minX = (int) Math.floor(Math.min(pos1.getX(), pos2.getX()));
         int maxX = (int) Math.floor(Math.max(pos1.getX(), pos2.getX()));
-        int minY = (int) Math.floor(Math.min(pos1.getY(), pos2.getY()));
-        int maxY = (int) Math.floor(Math.max(pos1.getY(), pos2.getY()));
+        // pos1/pos2 sont les pieds du joueur qui se tenait DEBOUT SUR le sol au moment de la
+        // commande (voir /spleef setpos1|setpos2) : le bloc du sol est donc un niveau EN DESSOUS
+        // de leur Y, d'où le -1 pour retomber sur le bloc réellement cassable.
+        int minY = (int) Math.floor(Math.min(pos1.getY(), pos2.getY())) - 1;
+        int maxY = (int) Math.floor(Math.max(pos1.getY(), pos2.getY())) - 1;
         int minZ = (int) Math.floor(Math.min(pos1.getZ(), pos2.getZ()));
         int maxZ = (int) Math.floor(Math.max(pos1.getZ(), pos2.getZ()));
 

@@ -6,19 +6,20 @@ Plugin Paper (Minecraft 1.21.11) qui transforme un serveur vanilla en petit hub 
 
 1. [Obtenir le fichier .jar compilé](#1-obtenir-le-fichier-jar-compilé)
 2. [Déployer sur un panel AMP](#2-déployer-sur-un-panel-amp)
-3. [Configurer le hub](#3-configurer-le-hub)
-4. [Configurer le Parkour](#4-configurer-le-parkour)
-5. [Configurer le Spleef](#5-configurer-le-spleef)
-6. [Configurer le Bedwars](#6-configurer-le-bedwars)
-7. [Configurer le Fireball Fight](#7-configurer-le-fireball-fight)
-8. [Permissions](#8-permissions)
-9. [Limites connues](#9-limites-connues)
+3. [Créer une map de démo en une commande](#3-créer-une-map-de-démo-en-une-commande-optionnel)
+4. [Configurer le hub](#4-configurer-le-hub)
+5. [Configurer le Parkour](#5-configurer-le-parkour)
+6. [Configurer le Spleef](#6-configurer-le-spleef)
+7. [Configurer le Bedwars](#7-configurer-le-bedwars)
+8. [Configurer le Fireball Fight](#8-configurer-le-fireball-fight)
+9. [Permissions](#9-permissions)
+10. [Limites connues](#10-limites-connues)
 
 ---
 
 ## 1. Obtenir le fichier .jar compilé
 
-Ce dépôt contient le **code source** du plugin (projet Maven). Il faut le compiler une fois pour obtenir `minigames-server-1.1.0.jar`. Deux options, aucune n'exige d'installer quoi que ce soit sur ton serveur AMP :
+Ce dépôt contient le **code source** du plugin (projet Maven). Il faut le compiler une fois pour obtenir `minigames-server-1.2.0.jar`. Deux options, aucune n'exige d'installer quoi que ce soit sur ton serveur AMP :
 
 ### Option A — GitHub Actions (recommandé, gratuit, rien à installer)
 
@@ -35,7 +36,7 @@ Si tu as Java 21+ et Maven installés sur ton propre PC (avec accès Internet no
 mvn package
 ```
 
-Le fichier compilé apparaît dans `target/minigames-server-1.1.0.jar`.
+Le fichier compilé apparaît dans `target/minigames-server-1.2.0.jar`.
 
 ---
 
@@ -46,7 +47,7 @@ AMP (Application Management Panel, CubeCoders) est utilisé par de nombreux héb
 1. Dans AMP, crée (ou utilise) une instance **Minecraft: Java Edition** avec le module **Paper** ou **Spigot**, version **1.21.11**, avec **Java 21** (ou adapte `pom.xml` — voir remarque ci-dessous — si ton serveur tourne une autre version).
 2. Arrête le serveur (bouton *Stop* dans AMP).
 3. Ouvre le **File Manager / Gestionnaire de fichiers** d'AMP, va dans le dossier `plugins/`.
-4. Upload le fichier `minigames-server-1.1.0.jar` (bouton *Upload* ou glisser-déposer).
+4. Upload le fichier `minigames-server-1.2.0.jar` (bouton *Upload* ou glisser-déposer).
 5. Redémarre le serveur (*Start*). Au démarrage, le plugin crée automatiquement `plugins/MiniGamesServer/config.yml` et affiche `MiniGamesServer activé` dans la console.
 6. Connecte-toi en jeu avec un compte **opérateur** (OP) pour pouvoir configurer les arènes.
 
@@ -56,14 +57,33 @@ AMP (Application Management Panel, CubeCoders) est utilisé par de nombreux héb
 
 ---
 
-## 3. Configurer le hub
+## 3. Créer une map de démo en une commande (optionnel)
+
+Envie de tester tout de suite sans rien paramétrer à la main ? Connecte-toi en OP et tape :
+
+```
+/minigames quicksetup
+```
+
+Ça construit automatiquement, en flottant dans le ciel juste à l'est de ta position, 4 petites arènes déjà entièrement configurées et immédiatement jouables (toutes nommées `demo`) :
+
+- **Parkour** : un parcours de 10 plots avec 3 checkpoints et une arrivée.
+- **Spleef** : une plateforme de neige 9x9.
+- **Bedwars** : deux îlots (équipe rouge et équipe bleue) reliés par un pont, chacun avec son lit et son générateur de fer, plus un générateur de diamant central.
+- **Fireball Fight** : une plateforme 11x11.
+
+Rejoins-les avec `/parkour join demo`, `/spleef join demo`, `/bedwars join demo` ou `/fireball join demo`. Tu peux relancer `/minigames quicksetup` à tout moment : l'ancienne map `demo` de chaque mini-jeu est supprimée et reconstruite à ta position actuelle. Permission requise : `minigames.admin` (OP par défaut).
+
+> C'est une map minimaliste pensée pour vérifier que tout fonctionne. Pour un vrai serveur avec un thème et un décor soignés, construis tes propres cartes en suivant les sections suivantes.
+
+## 4. Configurer le hub
 
 - `/minigames sethub` (OP) — définit le point de spawn du hub à ta position actuelle. Tous les joueurs y sont téléportés à la connexion.
 - `/minigames hub` ou `/hub` ou `/spawn` — retourne au hub à tout moment.
 
 Construis ton hub comme un lobby classique (parkour d'accueil, panneaux, PNJ décoratifs...) — le plugin ne génère pas de décor, il gère uniquement la téléportation.
 
-## 4. Configurer le Parkour
+## 5. Configurer le Parkour
 
 Toutes les commandes admin nécessitent la permission `minigames.parkour.admin` (OP par défaut).
 
@@ -81,7 +101,7 @@ Commandes joueur :
 
 Le joueur passe automatiquement les checkpoints en marchant dessus (aucun bloc spécial requis) et une chute sous le niveau du départ le renvoie au dernier checkpoint validé.
 
-## 5. Configurer le Spleef
+## 6. Configurer le Spleef
 
 Permission admin : `minigames.spleef.admin`.
 
@@ -94,7 +114,7 @@ Permission admin : `minigames.spleef.admin`.
 
 Commandes joueur : `/spleef join <nom>`, `/spleef leave`. Un admin peut forcer le lancement avec `/spleef start <nom>` dès 2 joueurs inscrits. Chaque joueur reçoit une pelle en bois ; casser le sol sous les pieds adverses les élimine. Le sol se régénère automatiquement après la partie.
 
-## 6. Configurer le Bedwars
+## 7. Configurer le Bedwars
 
 Permission admin : `minigames.bedwars.admin`. Le Bedwars nécessite **au moins 2 équipes** entièrement configurées.
 
@@ -113,7 +133,7 @@ Commandes joueur :
 
 Règles implémentées : chaque équipe respawn ses joueurs tant que son lit est intact ; une fois le lit détruit, la mort suivante élimine définitivement le joueur (passage en spectateur) ; la dernière équipe non éliminée remporte la partie.
 
-## 7. Configurer le Fireball Fight
+## 8. Configurer le Fireball Fight
 
 Inspiré du mini-jeu du même nom sur Minemen Club : chaque joueur reçoit une charge de feu (Fire Charge) à munitions illimitées, la propulse sur les adversaires pour les éjecter d'une plateforme flottante. Aucun dégât réel n'est infligé (les joueurs sont increvables tant qu'ils restent sur la plateforme) — seule une chute élimine.
 
@@ -127,7 +147,7 @@ Permission admin : `minigames.fireball.admin`.
 
 Commandes joueur : `/fireball join <nom>`, `/fireball leave`. Un admin peut forcer le lancement avec `/fireball start <nom>` dès 2 joueurs inscrits. En jeu, clic droit avec la charge de feu pour tirer (rechargement automatique, léger temps de recharge entre deux tirs) ; l'explosion ne casse aucun bloc, elle sert uniquement à repousser les adversaires. Le dernier joueur encore sur la plateforme remporte la partie.
 
-## 8. Permissions
+## 9. Permissions
 
 | Permission | Défaut | Usage |
 |---|---|---|
@@ -139,9 +159,9 @@ Commandes joueur : `/fireball join <nom>`, `/fireball leave`. Un admin peut forc
 | `minigames.bedwars.admin` | OP | créer/configurer une arène bedwars |
 | `minigames.fireball` | tous | commandes joueur fireball fight |
 | `minigames.fireball.admin` | OP | créer/configurer une arène fireball fight |
-| `minigames.admin` | OP | définir le hub |
+| `minigames.admin` | OP | définir le hub, générer la map de démo (`/minigames quicksetup`) |
 
-## 9. Limites connues
+## 10. Limites connues
 
 - **Bedwars ne réinitialise pas automatiquement la carte** (blocs posés/cassés pendant la partie, hors lits). Pour des parties répétées propres, utilise un plugin de sauvegarde/restauration de monde (ex: un module de reset de monde disponible dans AMP, ou restaure une sauvegarde entre les sessions), ou prévois une carte suffisamment grande/résiliente.
 - Ce plugin est un point de départ fonctionnel, pas une réplique complète d'Hypixel/Minemen : pas de système de rangs, de cosmétiques, de multi-serveurs (BungeeCord/Velocity), ni d'ascenseur de matchmaking entre plusieurs arènes identiques. Ce sont des évolutions possibles si tu veux aller plus loin.
